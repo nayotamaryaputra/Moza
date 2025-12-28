@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="min-h-screen container mx-auto px-4 py-8 md:py-12 relative z-10">
+
+    <a href="{% url 'library' %}" class="inline-flex items-center gap-2 text-gray-400 hover:text-cyan-400 transition-colors mb-8 group">
+        <div class="p-1 rounded bg-white/5 group-hover:bg-cyan-500/20 transition-colors">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        </div>
+        <span class="text-sm font-mono uppercase tracking-widest">Back to Archives</span>
+    </a>
+
+    {% if messages %}
+    <div class="mb-8 animate-fade-in-down">
+        {% for message in messages %}
+        <div class="bg-gradient-to-r from-emerald-500/20 to-teal-500/20 border border-emerald-500/50 text-emerald-300 px-6 py-4 rounded-xl flex items-center gap-4 shadow-[0_0_20px_rgba(16,185,129,0.2)]">
+            <div class="p-2 bg-emerald-500 rounded-full text-slate-900">
+                <i data-lucide="check" class="w-5 h-5"></i>
+            </div>
+            <div>
+                <h4 class="font-bold text-sm uppercase tracking-wide">Reward Received!</h4>
+                <p class="text-xs text-emerald-200/80">{{ message }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <article class="max-w-4xl mx-auto">
+        
+        <div class="relative rounded-3xl overflow-hidden border border-white/10 bg-slate-900 shadow-2xl mb-10">
+            <div class="h-[300px] md:h-[400px] w-full relative">
+                <img src="{{ materi.cover_image }}" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/50 to-transparent"></div>
+            </div>
+
+            <div class="absolute bottom-0 left-0 w-full p-6 md:p-10">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="px-3 py-1 bg-cyan-500 text-slate-900 text-[10px] font-bold uppercase tracking-widest rounded shadow-lg shadow-cyan-500/50">
+                        {{ materi.kategori }}
+                    </span>
+                    <span class="text-xs text-gray-300 font-mono flex items-center gap-1">
+                        <i data-lucide="clock" class="w-3 h-3"></i> {{ materi.dibuat_pada|date:"d M Y" }}
+                    </span>
+                </div>
+                <h1 class="text-3xl md:text-5xl font-bold text-white font-tech leading-tight drop-shadow-lg">
+                    {{ materi.judul }}
+                </h1>
+            </div>
+        </div>
+
+        <div class="prose prose-invert prose-lg max-w-none text-gray-300 leading-relaxed font-sans">
+            {{ materi.isi_materi|safe }}
+        </div>
+
+        <div class="mt-16 pt-8 border-t border-white/10 flex justify-center">
+            <div class="text-center">
+                <p class="text-sm text-gray-500 font-mono uppercase tracking-widest mb-4">End of Document</p>
+                <a href="{% url 'library' %}" class="px-8 py-3 bg-white/5 hover:bg-cyan-500/20 border border-white/10 hover:border-cyan-500 text-white rounded-full transition-all duration-300">
+                    Selesai Membaca
+                </a>
+            </div>
+        </div>
+
+    </article>
+</div>
+
+<style>
+    /* Styling agar teks materi terlihat rapi dan tidak nempel */
+    .prose h1, .prose h2, .prose h3 { color: white; font-family: 'Share Tech Mono', monospace; margin-top: 2em; margin-bottom: 0.5em; }
+    .prose p { margin-bottom: 1.5em; line-height: 1.8; }
+    .prose strong { color: #38bdf8; } /* Cyan untuk bold text */
+    .prose ul { list-style-type: disc; padding-left: 1.5em; margin-bottom: 1.5em; }
+    .prose li { margin-bottom: 0.5em; }
+    .prose code { background: #1e293b; padding: 0.2em 0.4em; rounded: 4px; color: #f472b6; font-family: monospace; }
+</style>
+{% endblock %}

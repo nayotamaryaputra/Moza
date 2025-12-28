@@ -1,0 +1,232 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="min-h-screen flex items-center justify-center p-6 relative z-10 py-12 md:py-24">
+
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-indigo-500/10 blur-[130px] rounded-full pointer-events-none animate-pulse-slow"></div>
+
+    <div id="mission-card" class="relative w-full max-w-6xl opacity-0 translate-y-10 group">
+        
+        <div class="absolute -inset-[1px] bg-gradient-to-r from-indigo-500 via-purple-500 to-indigo-500 opacity-50 blur-sm transition-all duration-500 group-hover:opacity-100 group-hover:blur-md"
+             style="clip-path: polygon(40px 0, 100% 0, 100% calc(100% - 40px), calc(100% - 40px) 100%, 0 100%, 0 40px);">
+        </div>
+
+        <div class="relative bg-slate-900/80 backdrop-blur-2xl w-full flex flex-col lg:flex-row overflow-hidden"
+             style="clip-path: polygon(40px 0, 100% 0, 100% calc(100% - 40px), calc(100% - 40px) 100%, 0 100%, 0 40px);">
+            
+            <div class="absolute inset-0 z-30 pointer-events-none bg-gradient-to-r from-transparent via-white/5 to-transparent -translate-x-full animate-shimmer"></div>
+
+            <div class="w-full lg:w-5/12 relative border-r border-white/5 bg-slate-950/50 flex flex-col min-h-[500px]">
+                
+                <div class="p-8 pb-4 relative z-10">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 bg-indigo-500/10 border border-indigo-500/30 backdrop-blur-md mb-6" style="clip-path: polygon(0 0, 100% 0, 90% 100%, 0% 100%);">
+                        <span class="w-1.5 h-1.5 bg-indigo-400 rounded-full animate-pulse"></span>
+                        <span class="text-[10px] font-bold text-indigo-300 tracking-[0.2em] uppercase">
+                            {% if kuis %}System Active{% else %}Initializing{% endif %}
+                        </span>
+                    </div>
+                    
+                    <h1 class="text-3xl md:text-4xl font-bold font-tech text-white leading-none tracking-wide">
+                        MISSION<br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 to-purple-400">CONFIG</span>
+                    </h1>
+                </div>
+
+                <div class="flex-1 p-8 pt-2 overflow-hidden flex flex-col relative z-10">
+                    
+                    {% if kuis %}
+                        <div class="flex justify-between items-end mb-4 border-b border-white/10 pb-2">
+                            <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Target Sequence</span>
+                            <button onclick="document.getElementById('addQuestionModal').classList.remove('hidden')" class="text-[10px] font-bold text-indigo-400 hover:text-white uppercase flex items-center gap-1 transition-colors">
+                                <i data-lucide="plus-square" class="w-3 h-3"></i> Add Target
+                            </button>
+                        </div>
+
+                        <div class="flex-1 overflow-y-auto pr-2 custom-scrollbar space-y-3 max-h-[400px]">
+                            {% for soal in soal_list %}
+                            <div class="relative group/item bg-slate-900/80 border-l-2 border-white/10 p-4 hover:border-indigo-500 transition-all">
+                                <div class="absolute top-2 right-2 opacity-0 group-hover/item:opacity-100 transition-opacity">
+                                    <a href="{% url 'admin_delete_question' soal.id %}" class="text-gray-600 hover:text-rose-500 transition-colors" onclick="return confirm('Delete this target?')">
+                                        <i data-lucide="trash-2" class="w-3 h-3"></i>
+                                    </a>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <span class="text-xs font-mono text-indigo-500 font-bold mt-0.5">Q{{ forloop.counter }}</span>
+                                    <p class="text-xs text-gray-300 font-medium line-clamp-2 leading-relaxed">{{ soal.pertanyaan }}</p>
+                                </div>
+                                <div class="mt-2 flex gap-2">
+                                    <span class="text-[9px] uppercase px-1.5 py-0.5 bg-white/5 text-gray-500 rounded border border-white/5">Key: {{ soal.kunci_jawaban }}</span>
+                                </div>
+                            </div>
+                            {% empty %}
+                            <div class="h-full flex flex-col items-center justify-center text-center opacity-50 border border-dashed border-white/10 rounded-lg p-6">
+                                <i data-lucide="crosshair" class="w-8 h-8 text-gray-600 mb-2"></i>
+                                <p class="text-[10px] font-mono text-gray-500">No targets designated.<br>Add questions to proceed.</p>
+                            </div>
+                            {% endfor %}
+                        </div>
+
+                    {% else %}
+                        <div class="h-full flex flex-col items-center justify-center text-center p-8 bg-slate-900/30 rounded-xl border border-white/5">
+                            <div class="w-12 h-12 bg-slate-800 rounded-full flex items-center justify-center mb-4 border border-white/10">
+                                <i data-lucide="lock" class="w-5 h-5 text-gray-500"></i>
+                            </div>
+                            <h3 class="text-sm font-bold text-white mb-1">Targets Locked</h3>
+                            <p class="text-xs text-gray-500 font-mono leading-relaxed">
+                                Save the Mission Blueprint first to unlock the Target Acquisition Module (Question Editor).
+                            </p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="w-full lg:w-7/12 p-8 lg:p-12 relative bg-slate-950/20">
+                
+                <div class="flex justify-between items-center mb-8">
+                    <h3 class="text-lg font-bold text-white font-tech flex items-center gap-2">
+                        <span class="w-1 h-5 bg-indigo-500 skew-x-[-20deg]"></span>
+                        BLUEPRINT DATA
+                    </h3>
+                    <a href="{% url 'admin_dashboard' %}" class="text-[10px] font-bold text-gray-500 hover:text-white uppercase tracking-widest flex items-center gap-1 transition-colors">
+                        <i data-lucide="x" class="w-3 h-3"></i> Cancel
+                    </a>
+                </div>
+
+                <form method="post" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    {% csrf_token %}
+
+                    <div class="md:col-span-2 group relative">
+                        <label class="text-[9px] font-bold text-indigo-500/80 uppercase tracking-widest mb-1.5 block ml-1">Mission Codename</label>
+                        {{ form.judul }}
+                    </div>
+
+                    <div class="md:col-span-2 group relative">
+                        <label class="text-[9px] font-bold text-indigo-500/80 uppercase tracking-widest mb-1.5 block ml-1">Briefing</label>
+                        {{ form.deskripsi }}
+                    </div>
+
+                    <div class="group relative">
+                        <label class="text-[9px] font-bold text-indigo-500/80 uppercase tracking-widest mb-1.5 block ml-1">Difficulty</label>
+                        {{ form.tingkat_kesulitan }}
+                    </div>
+
+                    <div class="group relative">
+                        <label class="text-[9px] font-bold text-indigo-500/80 uppercase tracking-widest mb-1.5 block ml-1">Time Limit</label>
+                        {{ form.waktu_pengerjaan }}
+                    </div>
+
+                    <div class="group relative">
+                        <label class="text-[9px] font-bold text-amber-500/80 uppercase tracking-widest mb-1.5 block ml-1">XP Bounty</label>
+                        {{ form.xp_reward }}
+                    </div>
+
+                    <div class="group relative">
+                        <label class="text-[9px] font-bold text-cyan-500/80 uppercase tracking-widest mb-1.5 block ml-1">Coin Bounty</label>
+                        {{ form.coin_reward }}
+                    </div>
+
+                    <div class="md:col-span-2 mt-6 pt-6 border-t border-white/5 flex justify-end">
+                        <button type="submit" class="relative group">
+                            <div class="absolute inset-0 bg-indigo-500 blur-md opacity-20 group-hover:opacity-60 transition-opacity"></div>
+                            <div class="relative bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold px-10 py-3.5 text-xs uppercase tracking-widest transition-all flex items-center justify-center gap-2"
+                                 style="clip-path: polygon(10% 0, 100% 0, 100% 70%, 90% 100%, 0 100%, 0 30%);">
+                                Save Configuration
+                                <i data-lucide="save" class="w-4 h-4"></i>
+                            </div>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    {% if kuis %}
+    <div id="addQuestionModal" class="fixed inset-0 z-[100] bg-slate-950/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        
+        <div class="relative w-full max-w-2xl opacity-0 scale-95 transition-all duration-300" id="modalContent">
+            
+            <div class="absolute -inset-[1px] bg-gradient-to-r from-indigo-500 to-cyan-500 opacity-50 blur-sm"
+                 style="clip-path: polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px);">
+            </div>
+
+            <div class="relative bg-slate-900 border border-white/10 p-8 shadow-2xl"
+                 style="clip-path: polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px);">
+                
+                <button onclick="document.getElementById('addQuestionModal').classList.add('hidden')" class="absolute top-4 right-4 text-gray-500 hover:text-white transition-colors">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+                
+                <h3 class="text-xl font-bold font-tech text-white uppercase mb-6 flex items-center gap-2 border-b border-white/10 pb-4">
+                    <i data-lucide="crosshair" class="w-5 h-5 text-indigo-500"></i> New Target Data
+                </h3>
+                
+                <form action="{% url 'admin_add_question' kuis.id %}" method="POST" class="space-y-5">
+                    {% csrf_token %}
+                    <div>
+                        <label class="text-[9px] font-bold text-gray-500 uppercase mb-1 block">Question Inquiry</label>
+                        <textarea name="pertanyaan" rows="3" class="w-full bg-slate-950/50 border-l-2 border-white/10 px-5 py-4 text-white font-mono text-sm focus:outline-none focus:bg-slate-800 focus:border-indigo-500 transition-all placeholder-gray-600" required placeholder="Input target inquiry..." style="clip-path: polygon(0 0, 100% 0, 100% 90%, 98% 100%, 0 100%);"></textarea>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <input name="pilihan_a" class="bg-slate-950/50 border-l-2 border-white/10 px-4 py-3 text-white text-sm focus:border-cyan-500 outline-none" placeholder="Parameter A" required style="clip-path: polygon(0 0, 100% 0, 100% 85%, 95% 100%, 0 100%);">
+                        <input name="pilihan_b" class="bg-slate-950/50 border-l-2 border-white/10 px-4 py-3 text-white text-sm focus:border-emerald-500 outline-none" placeholder="Parameter B" required style="clip-path: polygon(0 0, 100% 0, 100% 85%, 95% 100%, 0 100%);">
+                        <input name="pilihan_c" class="bg-slate-950/50 border-l-2 border-white/10 px-4 py-3 text-white text-sm focus:border-amber-500 outline-none" placeholder="Parameter C" required style="clip-path: polygon(0 0, 100% 0, 100% 85%, 95% 100%, 0 100%);">
+                        <input name="pilihan_d" class="bg-slate-950/50 border-l-2 border-white/10 px-4 py-3 text-white text-sm focus:border-rose-500 outline-none" placeholder="Parameter D" required style="clip-path: polygon(0 0, 100% 0, 100% 85%, 95% 100%, 0 100%);">
+                    </div>
+                    <div>
+                        <label class="text-[9px] font-bold text-gray-500 uppercase mb-1 block">Correct Key</label>
+                        <select name="kunci_jawaban" class="w-full bg-slate-950/50 border-l-2 border-white/10 px-5 py-3 text-white font-mono text-sm focus:outline-none focus:border-indigo-500 cursor-pointer appearance-none" style="clip-path: polygon(0 0, 100% 0, 100% 85%, 97% 100%, 0 100%);">
+                            <option value="A">Option A</option>
+                            <option value="B">Option B</option>
+                            <option value="C">Option C</option>
+                            <option value="D">Option D</option>
+                        </select>
+                    </div>
+
+                    <div class="pt-4 flex justify-end">
+                        <button type="submit" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-8 py-2.5 text-xs uppercase tracking-widest transition-all" style="clip-path: polygon(10% 0, 100% 0, 100% 70%, 90% 100%, 0 100%, 0 30%);">
+                            Confirm Target
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+</div>
+
+<style>
+    /* Styling Scrollbar biar tipis */
+    .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); border-radius: 10px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(99, 102, 241, 0.5); }
+
+    @keyframes shimmer {
+        0% { transform: translateX(-150%) skewX(-20deg); }
+        100% { transform: translateX(150%) skewX(-20deg); }
+    }
+    .animate-shimmer { animation: shimmer 6s infinite linear; delay: 2s; }
+    .animate-pulse-slow { animation: pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+</style>
+
+<script>
+    lucide.createIcons();
+    gsap.to("#mission-card", { opacity: 1, y: 0, duration: 1, ease: "power4.out", delay: 0.2 });
+
+    // Animasi Modal Masuk
+    const modalObserver = new MutationObserver((mutations) => {
+        mutations.forEach((mutation) => {
+            if (mutation.target.classList.contains('hidden') === false) {
+                gsap.to("#modalContent", { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.7)" });
+            } else {
+                gsap.set("#modalContent", { opacity: 0, scale: 0.95 });
+            }
+        });
+    });
+    
+    const modalEl = document.getElementById('addQuestionModal');
+    if(modalEl) modalObserver.observe(modalEl, { attributes: true, attributeFilter: ['class'] });
+</script>
+{% endblock %}

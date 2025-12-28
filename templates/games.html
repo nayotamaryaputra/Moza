@@ -1,0 +1,158 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="min-h-screen container mx-auto px-4 py-8 relative z-10 flex flex-col items-center justify-center">
+
+    <div class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-10 pointer-events-none"></div>
+    <div class="absolute top-[-10%] left-[-10%] w-[800px] h-[800px] bg-purple-600/10 rounded-full blur-[120px] pointer-events-none animate-pulse-slow"></div>
+    <div class="absolute bottom-[-10%] right-[-10%] w-[600px] h-[600px] bg-blue-600/10 rounded-full blur-[120px] pointer-events-none animate-pulse-slow"></div>
+
+    <div class="text-center mb-10 relative z-20">
+        <div class="inline-flex items-center gap-2 px-3 py-1 bg-indigo-500/10 border border-indigo-500/30 backdrop-blur-md mb-4 rounded-full">
+            <span class="w-1.5 h-1.5 bg-indigo-400 rounded-full animate-ping"></span>
+            <span class="text-[10px] font-bold text-indigo-300 tracking-[0.2em] uppercase">Arcade System v3.0</span>
+        </div>
+        <h1 class="text-5xl md:text-7xl font-black font-tech text-white mb-2 tracking-tighter drop-shadow-[0_0_20px_rgba(99,102,241,0.5)]">
+            NEON <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-indigo-400 to-purple-500">ARCADE</span>
+        </h1>
+        <p class="text-gray-400 font-mono text-xs uppercase tracking-widest">/// Select Combat Simulation ///</p>
+    </div>
+
+    <div id="gameLobby" class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-6xl relative z-20 transition-all duration-500">
+        
+        <div onclick="MainEngine.loadGame('snake')" class="group relative bg-slate-900/80 border border-emerald-500/30 rounded-3xl p-8 cursor-pointer hover:-translate-y-3 transition-all duration-500 hover:shadow-[0_0_50px_rgba(16,185,129,0.4)] overflow-hidden">
+            <div class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20"></div>
+            <div class="absolute inset-0 bg-gradient-to-b from-emerald-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            
+            <div class="relative z-10 flex flex-col items-center">
+                <div class="w-24 h-24 bg-slate-950 rounded-2xl flex items-center justify-center mb-6 border border-emerald-500/50 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-500 shadow-2xl">
+                    <i data-lucide="activity" class="w-12 h-12 text-emerald-400"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-white font-tech mb-2 tracking-wide">CYBER SNAKE</h3>
+                <div class="h-px w-12 bg-emerald-500/50 my-3"></div>
+                <p class="text-xs text-gray-400 text-center font-mono leading-relaxed">
+                    Classic navigation protocol.<br>Consuming data grows the unit.
+                </p>
+                <div class="mt-4 px-3 py-1 rounded bg-emerald-900/30 border border-emerald-500/30 text-emerald-400 text-[10px] font-bold uppercase tracking-wider">
+                    High Score: <span id="hs-snake">0</span>
+                </div>
+            </div>
+        </div>
+
+        <div onclick="MainEngine.loadGame('shooter')" class="group relative bg-slate-900/80 border border-cyan-500/30 rounded-3xl p-8 cursor-pointer hover:-translate-y-3 transition-all duration-500 hover:shadow-[0_0_50px_rgba(6,182,212,0.4)] overflow-hidden">
+            <div class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20"></div>
+            <div class="absolute inset-0 bg-gradient-to-b from-cyan-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            
+            <div class="relative z-10 flex flex-col items-center">
+                <div class="w-24 h-24 bg-slate-950 rounded-2xl flex items-center justify-center mb-6 border border-cyan-500/50 group-hover:scale-110 group-hover:-rotate-3 transition-transform duration-500 shadow-2xl">
+                    <i data-lucide="crosshair" class="w-12 h-12 text-cyan-400"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-white font-tech mb-2 tracking-wide">STAR DEFENDER</h3>
+                <div class="h-px w-12 bg-cyan-500/50 my-3"></div>
+                <p class="text-xs text-gray-400 text-center font-mono leading-relaxed">
+                    Planetary defense system.<br>Intercept incoming asteroids.
+                </p>
+                <div class="mt-4 px-3 py-1 rounded bg-cyan-900/30 border border-cyan-500/30 text-cyan-400 text-[10px] font-bold uppercase tracking-wider">
+                    High Score: <span id="hs-shooter">0</span>
+                </div>
+            </div>
+        </div>
+
+        <div onclick="MainEngine.loadGame('clicker')" class="group relative bg-slate-900/80 border border-pink-500/30 rounded-3xl p-8 cursor-pointer hover:-translate-y-3 transition-all duration-500 hover:shadow-[0_0_50px_rgba(236,72,153,0.4)] overflow-hidden">
+            <div class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20"></div>
+            <div class="absolute inset-0 bg-gradient-to-b from-pink-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            
+            <div class="relative z-10 flex flex-col items-center">
+                <div class="w-24 h-24 bg-slate-950 rounded-2xl flex items-center justify-center mb-6 border border-pink-500/50 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-500 shadow-2xl">
+                    <i data-lucide="mouse-pointer-2" class="w-12 h-12 text-pink-400"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-white font-tech mb-2 tracking-wide">REFLEX CORE</h3>
+                <div class="h-px w-12 bg-pink-500/50 my-3"></div>
+                <p class="text-xs text-gray-400 text-center font-mono leading-relaxed">
+                    Neural reaction test.<br>Eliminate targets before timeout.
+                </p>
+                <div class="mt-4 px-3 py-1 rounded bg-pink-900/30 border border-pink-500/30 text-pink-400 text-[10px] font-bold uppercase tracking-wider">
+                    High Score: <span id="hs-clicker">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="gameConsole" class="hidden flex-col w-full max-w-5xl relative z-30 animate-fade-in-up">
+        
+        <div class="flex items-center justify-between bg-slate-900/90 backdrop-blur-md border-t border-x border-white/10 rounded-t-2xl p-4 md:p-6 shadow-2xl relative z-20">
+            <div class="flex items-center gap-6">
+                <button onclick="MainEngine.exit()" class="group flex items-center gap-2 px-4 py-2 bg-red-500/10 hover:bg-red-500/20 text-red-400 hover:text-red-300 text-xs font-bold uppercase rounded-lg transition-colors border border-red-500/20">
+                    <i data-lucide="power" class="w-4 h-4 group-hover:scale-110 transition-transform"></i> Abort
+                </button>
+                <div class="h-8 w-px bg-white/10"></div>
+                <div>
+                    <h2 id="gameTitle" class="text-2xl font-bold font-tech text-white leading-none tracking-wide">GAME TITLE</h2>
+                    <span class="text-[10px] text-cyan-400 font-mono uppercase tracking-widest animate-pulse">● Simulation Active</span>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-8">
+                <div class="text-right">
+                    <span class="block text-[9px] text-gray-500 uppercase font-bold tracking-wider mb-1">Current Score</span>
+                    <span id="currentScore" class="text-3xl font-mono font-black text-white tracking-tighter tabular-nums drop-shadow-[0_0_10px_rgba(255,255,255,0.3)]">0</span>
+                </div>
+                <div id="hudExtra" class="hidden text-right border-l border-white/10 pl-6">
+                    <span id="extraLabel" class="block text-[9px] text-gray-500 uppercase font-bold tracking-wider mb-1">Energy</span>
+                    <span id="extraValue" class="text-3xl font-mono font-black text-cyan-400 tracking-tighter tabular-nums">100%</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="relative bg-black border-x-4 border-b-4 border-slate-900 shadow-2xl overflow-hidden cursor-crosshair aspect-[16/9] w-full rounded-b-lg">
+            
+            <div class="absolute inset-0 bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.1)_50%),linear-gradient(90deg,rgba(255,0,0,0.03),rgba(0,255,0,0.01),rgba(0,0,255,0.03))] z-10 pointer-events-none bg-[length:100%_4px,3px_100%]"></div>
+            <div class="absolute inset-0 bg-[radial-gradient(circle,transparent_50%,rgba(0,0,0,0.4)_100%)] z-10 pointer-events-none"></div>
+
+            <canvas id="arcadeCanvas" class="block w-full h-full relative z-0"></canvas>
+
+            <div id="startScreen" class="absolute inset-0 z-20 flex flex-col items-center justify-center bg-slate-900/90 backdrop-blur-sm transition-opacity duration-300">
+                <div class="w-24 h-24 bg-white/5 rounded-full flex items-center justify-center mb-6 animate-bounce">
+                    <i data-lucide="gamepad-2" class="w-12 h-12 text-white"></i>
+                </div>
+                <h3 class="text-4xl md:text-5xl font-bold text-white font-tech mb-4 tracking-wider">READY PLAYER ONE</h3>
+                <div class="bg-white/5 border border-white/10 px-6 py-3 rounded-lg mb-8 backdrop-blur">
+                    <p id="controlsInfo" class="text-cyan-400 font-mono text-sm tracking-widest uppercase font-bold">[ CONTROLS INFO ]</p>
+                </div>
+                <button onclick="MainEngine.start()" class="px-10 py-4 bg-white hover:bg-cyan-400 hover:text-slate-900 text-slate-900 font-black uppercase tracking-[0.2em] transition-all clip-btn hover:scale-105 shadow-[0_0_30px_rgba(255,255,255,0.3)]">
+                    INITIALIZE
+                </button>
+            </div>
+
+            <div id="gameOverScreen" class="hidden absolute inset-0 z-30 flex-col items-center justify-center bg-black/95 backdrop-blur-md">
+                <h3 class="text-6xl font-black text-red-500 font-tech mb-2 drop-shadow-[0_0_20px_rgba(239,68,68,0.6)] animate-pulse">SYSTEM FAILURE</h3>
+                <p class="text-gray-400 font-mono mb-8 text-lg">Final Score Analysis: <span id="finalScore" class="text-white font-bold text-2xl border-b-2 border-red-500 pb-1">0</span></p>
+                
+                <div class="flex gap-6">
+                    <button onclick="MainEngine.exit()" class="px-8 py-3 border border-white/20 hover:bg-white/10 text-gray-400 hover:text-white font-bold uppercase tracking-widest rounded-lg text-xs transition-colors">
+                        Return to Base
+                    </button>
+                    <button onclick="MainEngine.restart()" class="px-10 py-3 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-bold uppercase tracking-widest rounded-lg transition-all shadow-[0_0_30px_rgba(6,182,212,0.3)] hover:scale-105">
+                        Re-Deploy
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<style>
+    .clip-btn {
+        clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);
+    }
+</style>
+
+<script>lucide.createIcons();</script>
+<script src="{% static 'js/arcade_main.js' %}"></script>
+<script src="{% static 'js/game_snake.js' %}"></script>
+<script src="{% static 'js/game_shooter.js' %}"></script>
+<script src="{% static 'js/game_clicker.js' %}"></script>
+
+{% endblock %}

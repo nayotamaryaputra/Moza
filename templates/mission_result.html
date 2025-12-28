@@ -1,0 +1,175 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<div class="min-h-screen flex flex-col items-center justify-center relative px-4 py-12">
+
+    <div class="absolute inset-0 opacity-10 pointer-events-none"></div>
+    <div class="absolute top-[-20%] right-[-10%] w-[600px] h-[600px] {% if passed %}bg-emerald-500/10{% else %}bg-red-500/10{% endif %} rounded-full blur-[120px] animate-pulse-slow pointer-events-none"></div>
+    <div class="absolute bottom-[-20%] left-[-10%] w-[600px] h-[600px] bg-blue-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+    <div class="w-full max-w-lg bg-slate-900/80 backdrop-blur-xl border border-white/10 rounded-3xl p-8 relative shadow-2xl overflow-hidden scale-95 opacity-0 animate-entrance">
+        
+        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent {% if passed %}via-emerald-500{% else %}via-red-500{% endif %} to-transparent"></div>
+
+        <div class="text-center mb-8">
+            {% if passed %}
+                <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 mb-4 animate-bounce-slow">
+                    <i data-lucide="trophy" class="w-4 h-4 text-emerald-400"></i>
+                    <span class="text-[10px] font-bold text-emerald-400 uppercase tracking-widest">Mission Accomplished</span>
+                </div>
+                <h1 class="text-3xl md:text-4xl font-bold text-white font-tech uppercase tracking-wide">Victory</h1>
+            {% else %}
+                <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-red-500/10 border border-red-500/30 mb-4">
+                    <i data-lucide="alert-triangle" class="w-4 h-4 text-red-400"></i>
+                    <span class="text-[10px] font-bold text-red-400 uppercase tracking-widest">Mission Failed</span>
+                </div>
+                <h1 class="text-3xl md:text-4xl font-bold text-white font-tech uppercase tracking-wide">Defeat</h1>
+            {% endif %}
+        </div>
+
+        <div class="relative w-48 h-48 mx-auto mb-10 flex items-center justify-center">
+            <svg class="w-full h-full transform -rotate-90">
+                <circle cx="96" cy="96" r="88" stroke="currentColor" stroke-width="8" fill="transparent" class="text-slate-800" />
+                <circle id="progressCircle" cx="96" cy="96" r="88" stroke="currentColor" stroke-width="8" fill="transparent" 
+                        class="{% if passed %}text-emerald-500{% else %}text-red-500{% endif %} transition-all duration-[2000ms] ease-out" 
+                        stroke-dasharray="552" stroke-dashoffset="552" stroke-linecap="round" />
+            </svg>
+            
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span class="text-sm text-gray-400 font-mono uppercase">Score</span>
+                <span class="text-4xl font-bold text-white font-mono" id="scoreCounter">0</span>
+                <div id="rankBadge" class="mt-2 text-5xl font-black font-tech transform scale-0 transition-transform duration-500 {% if passed %}text-emerald-400 drop-shadow-[0_0_15px_rgba(52,211,153,0.5)]{% else %}text-red-400 drop-shadow-[0_0_15px_rgba(248,113,113,0.5)]{% endif %}">
+                    -
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 mb-8">
+            <div class="bg-slate-800/50 p-4 rounded-2xl border border-white/5 flex flex-col items-center relative overflow-hidden group">
+                <div class="absolute inset-0 bg-amber-500/5 translate-y-full group-hover:translate-y-0 transition-transform"></div>
+                <span class="text-[10px] text-gray-500 uppercase font-bold mb-1">XP Earned</span>
+                <div class="flex items-center gap-2">
+                    <i data-lucide="star" class="w-5 h-5 text-amber-500 fill-amber-500"></i>
+                    <span class="text-2xl font-bold text-white">+{{ earned_xp }}</span>
+                </div>
+            </div>
+            <div class="bg-slate-800/50 p-4 rounded-2xl border border-white/5 flex flex-col items-center relative overflow-hidden group">
+                <div class="absolute inset-0 bg-cyan-500/5 translate-y-full group-hover:translate-y-0 transition-transform"></div>
+                <span class="text-[10px] text-gray-500 uppercase font-bold mb-1">Coins Looted</span>
+                <div class="flex items-center gap-2">
+                    <i data-lucide="coins" class="w-5 h-5 text-cyan-400 fill-cyan-400"></i>
+                    <span class="text-2xl font-bold text-white">+{{ earned_coins }}</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="space-y-3">
+            <a href="{% url 'mission_review' riwayat_id %}" class="w-full py-4 bg-slate-800 hover:bg-slate-700 border border-white/10 rounded-xl font-bold text-gray-300 hover:text-white transition-all uppercase tracking-widest text-xs flex items-center justify-center gap-2 group">
+                <i data-lucide="file-search" class="w-4 h-4 group-hover:text-cyan-400"></i> 
+                Review Answers
+            </a>
+
+            <div class="grid grid-cols-2 gap-3">
+                <a href="{% url 'mission_start' kuis.slug %}" class="w-full py-4 bg-white/5 hover:bg-white/10 border border-white/5 rounded-xl font-bold text-gray-400 hover:text-white transition-all uppercase tracking-widest text-xs flex items-center justify-center gap-2">
+                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Retry
+                </a>
+                
+                <a href="{% url 'mission_list' %}" class="w-full py-4 bg-cyan-600 hover:bg-cyan-500 rounded-xl font-bold text-white transition-all uppercase tracking-widest text-xs flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(6,182,212,0.3)]">
+                    Finish <i data-lucide="check" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<style>
+    @keyframes entrance {
+        0% { opacity: 0; transform: scale(0.9) translateY(20px); }
+        100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-entrance { animation: entrance 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+</style>
+
+<script>
+    lucide.createIcons();
+
+    // === 1. ANIMASI SCORE CIRCLE & COUNTER ===
+    const score = {{ score }};
+    const circle = document.getElementById('progressCircle');
+    const counter = document.getElementById('scoreCounter');
+    const rankBadge = document.getElementById('rankBadge');
+    
+    // Hitung Keliling Lingkaran (2 * pi * r) -> 2 * 3.14 * 88 = ~552
+    const circumference = 552;
+    const offset = circumference - (score / 100) * circumference;
+
+    // Trigger Animasi setelah delay dikit
+    setTimeout(() => {
+        // 1. Putar Lingkaran
+        circle.style.strokeDashoffset = offset;
+        
+        // 2. Hitung Angka Cepat
+        let currentScore = 0;
+        const interval = setInterval(() => {
+            if (currentScore >= score) {
+                clearInterval(interval);
+                revealRank(); // Tampilkan Rank setelah angka selesai
+            } else {
+                currentScore++;
+                counter.innerText = currentScore + "%";
+            }
+        }, 15); // Kecepatan hitung
+
+    }, 500);
+
+    // === 2. RANK SYSTEM LOGIC ===
+    function revealRank() {
+        let rank = 'F';
+        if (score >= 100) rank = 'S';
+        else if (score >= 85) rank = 'A';
+        else if (score >= 70) rank = 'B';
+        else if (score >= 50) rank = 'C';
+        else rank = 'F'; // Failed
+
+        rankBadge.innerText = rank;
+        rankBadge.classList.remove('scale-0'); // Pop up effect
+        rankBadge.classList.add('scale-100');
+
+        // Jika Lulus (Score >= 70), Trigger Confetti
+        if (score >= 70) {
+            launchConfetti();
+        }
+    }
+
+    // === 3. CONFETTI CELEBRATION ===
+    function launchConfetti() {
+        var duration = 3000;
+        var end = Date.now() + duration;
+
+        (function frame() {
+            confetti({
+                particleCount: 5,
+                angle: 60,
+                spread: 55,
+                origin: { x: 0 },
+                colors: ['#34d399', '#06b6d4', '#fbbf24'] // Emerald, Cyan, Amber
+            });
+            confetti({
+                particleCount: 5,
+                angle: 120,
+                spread: 55,
+                origin: { x: 1 },
+                colors: ['#34d399', '#06b6d4', '#fbbf24']
+            });
+
+            if (Date.now() < end) {
+                requestAnimationFrame(frame);
+            }
+        }());
+    }
+</script>
+{% endblock %}
