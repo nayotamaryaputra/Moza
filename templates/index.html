@@ -2,61 +2,56 @@
 {% load static %}
 
 {% block content %}
-<div class="relative min-h-screen flex flex-col overflow-x-hidden">
+<div class="relative min-h-screen flex flex-col overflow-x-hidden -mt-20">
 
-    <div class="fixed top-0 left-0 w-full h-full pointer-events-none z-0">
-        <div class="absolute top-[10%] left-[-10%] w-[500px] h-[500px] bg-amber-600/10 rounded-full blur-[120px] animate-pulse-slow"></div>
-        <div class="absolute bottom-[10%] right-[-10%] w-[600px] h-[600px] bg-cyan-600/10 rounded-full blur-[120px]" style="animation-delay: 2s;"></div>
-        <div class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20"></div>
-    </div>
-
-    <div class="container mx-auto px-4 relative z-10 py-8 md:py-12">
+    <div class="container mx-auto px-5 md:px-40 relative z-10 py-6 md:py-12">
 
         {% if user.is_authenticated %}
         
-        <div class="flex flex-col md:flex-row justify-between items-end gap-6 mb-10 animate-fade-in-up border-b border-white/5 pb-6">
-            <div>
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-8 md:mb-10 animate-fade-in-up border-b border-white/5 pb-6">
+            <div class="w-full md:w-auto">
                 <div class="inline-flex items-center gap-2 px-3 py-1 bg-slate-900/50 border border-amber-500/30 backdrop-blur-md mb-2 clip-badge-sm">
                     <span class="w-1.5 h-1.5 bg-amber-500 rounded-full animate-pulse"></span>
-                    <span class="text-[10px] font-mono font-bold text-amber-500 uppercase tracking-widest">Cockpit Online</span>
+                    <span class="text-[9px] font-mono font-bold text-amber-500 uppercase tracking-widest">Cockpit Online</span>
                 </div>
-                <h1 class="text-4xl md:text-6xl font-bold font-tech text-white leading-none mt-2">
+                <h1 class="text-4xl sm:text-6xl md:text-6xl font-black font-tech text-white leading-none mt-2 truncate">
                     CAPTAIN <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-500">{{ user.username|upper }}</span>
                 </h1>
             </div>
-            <div class="flex gap-4">
-                <div class="text-right px-4 py-2 bg-slate-900/40 border-r border-amber-500/30">
+            
+            <div class="hidden sm:flex gap-4 w-full md:w-auto justify-end">
+                <div class="text-right px-4 py-2 bg-slate-900/40 border-r border-amber-500/30 rounded-l-lg backdrop-blur-sm">
                     <div class="text-[10px] font-mono text-gray-500 uppercase">Flight Time</div>
-                    <div class="text-xl font-bold font-tech text-white">{{ user.date_joined|timesince }}</div>
+                    <div class="text-base md:text-xl font-bold font-tech text-white">{{ user.date_joined|timesince }}</div>
                 </div>
-                <div class="text-right px-4 py-2 bg-slate-900/40">
+                <div class="text-right px-4 py-2 bg-slate-900/40 rounded-r-lg backdrop-blur-sm">
                     <div class="text-[10px] font-mono text-gray-500 uppercase">System Time</div>
-                    <div class="text-xl font-bold font-tech text-cyan-400">{% now "H:i" %} UTC</div>
+                    <div class="text-base md:text-xl font-bold font-tech text-cyan-400">{% now "H:i" %} UTC</div>
                 </div>
             </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8">
             
-            <div class="lg:col-span-4 space-y-6 animate-fade-in-up" style="animation-delay: 0.1s;">
+            <div class="order-2 lg:order-1 lg:col-span-4 space-y-6 animate-fade-in-up" style="animation-delay: 0.1s;">
                 
                 <div class="relative group">
                     <div class="absolute -inset-0.5 bg-gradient-to-b from-amber-500/50 to-orange-600/50 blur opacity-20 group-hover:opacity-40 transition duration-500 rounded-2xl"></div>
                     
-                    <div class="relative bg-slate-900/80 backdrop-blur-xl border border-white/10 p-6 rounded-2xl overflow-hidden">
-                        <div class="absolute top-0 left-0 w-full h-1 bg-amber-500/50 shadow-[0_0_15px_rgba(245,158,11,0.5)] animate-scan"></div>
+                    <div class="relative bg-slate-900/80 backdrop-blur-xl border border-white/10 p-5 md:p-6 rounded-2xl overflow-hidden">
+                        <div class="hidden md:block absolute top-0 left-0 w-full h-1 bg-amber-500/50 shadow-[0_0_15px_rgba(245,158,11,0.5)] animate-scan"></div>
 
                         <div class="flex items-center gap-5 mb-6">
-                            <div class="relative w-20 h-20 shrink-0">
+                            <div class="relative w-16 h-16 md:w-20 md:h-20 shrink-0">
                                 <div class="absolute inset-0 bg-amber-500/20 rounded-full animate-pulse"></div>
                                 <img src="https://api.dicebear.com/7.x/avataaars/svg?seed={{ user.username }}" class="w-full h-full rounded-full border-2 border-amber-500/50 bg-slate-800 object-cover relative z-10">
                                 <div class="absolute bottom-0 right-0 w-5 h-5 bg-slate-900 rounded-full flex items-center justify-center border border-amber-500/50 z-20">
                                     <div class="w-2.5 h-2.5 bg-emerald-500 rounded-full animate-pulse"></div>
                                 </div>
                             </div>
-                            <div>
+                            <div class="min-w-0">
                                 <div class="text-[10px] font-mono text-gray-500 uppercase tracking-widest mb-1">Pilot Identity</div>
-                                <div class="text-2xl font-bold font-tech text-white tracking-wide">{{ user.username }}</div>
+                                <div class="text-xl md:text-2xl font-bold font-tech text-white tracking-wide truncate">{{ user.username }}</div>
                                 <div class="inline-block px-2 py-0.5 bg-amber-500/20 border border-amber-500/30 rounded text-[10px] font-bold text-amber-400 mt-1 uppercase">
                                     {{ user.profile.tier }} Class
                                 </div>
@@ -65,8 +60,8 @@
 
                         <div class="space-y-2 mb-4">
                             <div class="flex justify-between text-xs font-mono">
-                                <span class="text-gray-400">Level {{ user.profile.level }}</span>
-                                <span class="text-amber-400">XP {{ user.profile.total_xp }}</span>
+                                <span class="text-gray-400">Lv. {{ user.profile.level }}</span>
+                                <span class="text-amber-400">{{ user.profile.total_xp }} XP</span>
                             </div>
                             <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden border border-white/5">
                                 <div class="h-full bg-gradient-to-r from-amber-500 to-orange-500 relative w-[{{ user.profile.level }}%]">
@@ -78,32 +73,32 @@
                         <div class="grid grid-cols-2 gap-3 mt-6 pt-6 border-t border-white/10">
                             <div class="bg-slate-950/50 p-3 rounded border-l-2 border-orange-500">
                                 <div class="text-[10px] text-gray-500 uppercase">Streak</div>
-                                <div class="text-xl font-bold font-tech text-white flex items-center gap-2">
-                                    {{ user.profile.streak_count }} <i data-lucide="flame" class="w-4 h-4 text-orange-500 fill-orange-500"></i>
+                                <div class="text-lg md:text-xl font-bold font-tech text-white flex items-center gap-2">
+                                    {{ user.profile.streak_count }} <i data-lucide="flame" class="w-3 h-3 md:w-4 md:h-4 text-orange-500 fill-orange-500"></i>
                                 </div>
                             </div>
                             <div class="bg-slate-950/50 p-3 rounded border-l-2 border-cyan-500">
                                 <div class="text-[10px] text-gray-500 uppercase">Coins</div>
-                                <div class="text-xl font-bold font-tech text-white flex items-center gap-2">
-                                    {{ user.profile.coins }} <i data-lucide="coins" class="w-4 h-4 text-cyan-400 fill-cyan-400"></i>
+                                <div class="text-lg md:text-xl font-bold font-tech text-white flex items-center gap-2">
+                                    {{ user.profile.coins }} <i data-lucide="coins" class="w-3 h-3 md:w-4 md:h-4 text-cyan-400 fill-cyan-400"></i>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="bg-slate-900/60 backdrop-blur-sm border border-white/5 p-5 rounded-2xl">
+                <div class="hidden lg:block bg-slate-900/60 backdrop-blur-sm border border-white/5 p-5 rounded-2xl">
                     <h3 class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4 flex items-center gap-2">
                         <i data-lucide="activity" class="w-3 h-3 text-cyan-500"></i> System Logs
                     </h3>
                     <div class="space-y-3 font-mono text-[10px] text-gray-500">
                         <div class="flex gap-2">
-                            <span class="text-cyan-600">[{{ user.last_login|date:"H:i" }}]</span>
+                            <span class="text-cyan-600">[{% now "H:i" %}]</span>
                             <span>Secure connection established.</span>
                         </div>
                         <div class="flex gap-2">
-                            <span class="text-cyan-600">[{{ user.last_login|date:"H:i" }}]</span>
-                            <span>User profile synchronized.</span>
+                            <span class="text-cyan-600">[{% now "H:i" %}]</span>
+                            <span>Inventory synced with Hangar.</span>
                         </div>
                         <div class="flex gap-2">
                             <span class="text-cyan-600">--:--</span>
@@ -114,13 +109,13 @@
 
             </div>
 
-            <div class="lg:col-span-8 space-y-6 animate-fade-in-up" style="animation-delay: 0.2s;">
+            <div class="order-1 lg:order-2 lg:col-span-8 space-y-6 animate-fade-in-up" style="animation-delay: 0.2s;">
                 
-                <div class="relative rounded-3xl overflow-hidden group cursor-pointer border border-cyan-500/30" onclick="window.location='{% url 'mission_list' %}'">
+                <div class="relative rounded-3xl overflow-hidden group cursor-pointer border border-cyan-500/30 shadow-2xl" onclick="window.location='{% url 'mission_list' %}'">
                     <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1614728853975-6663040d025d?q=80&w=1600&auto=format&fit=crop')] bg-cover bg-center transition-transform duration-700 group-hover:scale-105"></div>
                     <div class="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-900/80 to-transparent"></div>
                     
-                    <div class="relative z-10 p-8 md:p-10 flex flex-col items-start justify-center min-h-[250px]">
+                    <div class="relative z-10 p-6 md:p-10 flex flex-col items-start justify-center min-h-[200px] md:min-h-[250px]">
                         <div class="inline-flex items-center gap-2 px-3 py-1 bg-cyan-500/20 border border-cyan-500/50 backdrop-blur-md mb-4 rounded-sm">
                             <span class="w-1.5 h-1.5 bg-cyan-400 rounded-full animate-ping"></span>
                             <span class="text-[10px] font-mono font-bold text-cyan-300 uppercase tracking-widest">Priority Objective</span>
@@ -130,68 +125,58 @@
                             CONTINUE<br>OPERATIONS
                         </h2>
                         
-                        <p class="text-gray-400 max-w-md text-sm mb-8 border-l-2 border-cyan-500/50 pl-4">
+                        <p class="text-gray-400 max-w-md text-xs md:text-sm mb-6 md:mb-8 border-l-2 border-cyan-500/50 pl-4">
                             Lanjutkan progres misi terakhir Anda. Dapatkan XP tambahan untuk penyelesaian sempurna.
                         </p>
 
-                        <button class="px-8 py-3 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold font-mono text-xs uppercase tracking-widest rounded transition-all flex items-center gap-2 group-hover:shadow-[0_0_20px_rgba(6,182,212,0.4)]">
+                        <button class="px-6 py-2.5 md:px-8 md:py-3 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold font-mono text-xs uppercase tracking-widest rounded transition-all flex items-center gap-2 group-hover:shadow-[0_0_20px_rgba(6,182,212,0.4)]">
                             Launch Mission <i data-lucide="arrow-right" class="w-4 h-4"></i>
                         </button>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-5">
                     
-                    <a href="{% url 'hangar' %}" class="group relative bg-slate-900/50 border border-white/5 p-6 rounded-2xl hover:bg-pink-900/10 hover:border-pink-500/30 transition-all duration-300">
-                        <div class="absolute top-4 right-4 text-pink-500/20 group-hover:text-pink-500/50 transition-colors">
-                            <i data-lucide="shopping-bag" class="w-12 h-12"></i>
+                    <a href="{% url 'hangar' %}" class="group relative bg-slate-900/50 border border-white/5 p-5 rounded-2xl hover:bg-pink-900/10 hover:border-pink-500/30 transition-all duration-300">
+                        <div class="absolute top-3 right-3 text-pink-500/20 group-hover:text-pink-500/50 transition-colors">
+                            <i data-lucide="shopping-bag" class="w-8 h-8 md:w-12 md:h-12"></i>
                         </div>
-                        <h3 class="font-tech text-xl text-white mb-1 group-hover:text-pink-400 transition-colors">HANGAR</h3>
-                        <p class="text-[10px] font-mono text-gray-500 uppercase tracking-widest group-hover:text-pink-300">Resupply & Upgrades</p>
-                        <div class="mt-4 w-8 h-8 rounded-full bg-pink-500/10 flex items-center justify-center border border-pink-500/20 group-hover:scale-110 transition-transform">
-                            <i data-lucide="chevron-right" class="w-4 h-4 text-pink-400"></i>
-                        </div>
+                        <h3 class="font-tech text-lg md:text-xl text-white mb-1 group-hover:text-pink-400 transition-colors">HANGAR</h3>
+                        <p class="text-[9px] font-mono text-gray-500 uppercase tracking-widest group-hover:text-pink-300">Resupply</p>
                     </a>
 
-                    <a href="{% url 'library' %}" class="group relative bg-slate-900/50 border border-white/5 p-6 rounded-2xl hover:bg-purple-900/10 hover:border-purple-500/30 transition-all duration-300">
-                        <div class="absolute top-4 right-4 text-purple-500/20 group-hover:text-purple-500/50 transition-colors">
-                            <i data-lucide="database" class="w-12 h-12"></i>
+                    <a href="{% url 'library' %}" class="group relative bg-slate-900/50 border border-white/5 p-5 rounded-2xl hover:bg-purple-900/10 hover:border-purple-500/30 transition-all duration-300">
+                        <div class="absolute top-3 right-3 text-purple-500/20 group-hover:text-purple-500/50 transition-colors">
+                            <i data-lucide="database" class="w-8 h-8 md:w-12 md:h-12"></i>
                         </div>
-                        <h3 class="font-tech text-xl text-white mb-1 group-hover:text-purple-400 transition-colors">ARCHIVES</h3>
-                        <p class="text-[10px] font-mono text-gray-500 uppercase tracking-widest group-hover:text-purple-300">Learning Modules</p>
-                        <div class="mt-4 w-8 h-8 rounded-full bg-purple-500/10 flex items-center justify-center border border-purple-500/20 group-hover:scale-110 transition-transform">
-                            <i data-lucide="chevron-right" class="w-4 h-4 text-purple-400"></i>
-                        </div>
+                        <h3 class="font-tech text-lg md:text-xl text-white mb-1 group-hover:text-purple-400 transition-colors">ARCHIVES</h3>
+                        <p class="text-[9px] font-mono text-gray-500 uppercase tracking-widest group-hover:text-purple-300">Modules</p>
                     </a>
 
-                    <a href="{% url 'leaderboard' %}" class="group relative bg-slate-900/50 border border-white/5 p-6 rounded-2xl hover:bg-amber-900/10 hover:border-amber-500/30 transition-all duration-300">
-                        <div class="absolute top-4 right-4 text-amber-500/20 group-hover:text-amber-500/50 transition-colors">
-                            <i data-lucide="trophy" class="w-12 h-12"></i>
+                    <a href="{% url 'leaderboard' %}" class="col-span-2 md:col-span-1 group relative bg-slate-900/50 border border-white/5 p-5 rounded-2xl hover:bg-amber-900/10 hover:border-amber-500/30 transition-all duration-300">
+                        <div class="absolute top-3 right-3 text-amber-500/20 group-hover:text-amber-500/50 transition-colors">
+                            <i data-lucide="trophy" class="w-8 h-8 md:w-12 md:h-12"></i>
                         </div>
-                        <h3 class="font-tech text-xl text-white mb-1 group-hover:text-amber-400 transition-colors">RANKING</h3>
-                        <p class="text-[10px] font-mono text-gray-500 uppercase tracking-widest group-hover:text-amber-300">Global Leaderboard</p>
-                        <div class="mt-4 w-8 h-8 rounded-full bg-amber-500/10 flex items-center justify-center border border-amber-500/20 group-hover:scale-110 transition-transform">
-                            <i data-lucide="chevron-right" class="w-4 h-4 text-amber-400"></i>
-                        </div>
+                        <h3 class="font-tech text-lg md:text-xl text-white mb-1 group-hover:text-amber-400 transition-colors">RANKING</h3>
+                        <p class="text-[9px] font-mono text-gray-500 uppercase tracking-widest group-hover:text-amber-300">Hall of Fame</p>
                     </a>
 
                 </div>
 
-                <div class="bg-gradient-to-r from-slate-900/80 to-slate-900/40 border border-white/10 p-6 rounded-2xl flex items-center justify-between">
-                    <div class="flex items-center gap-4">
-                        <div class="w-12 h-12 bg-emerald-500/10 rounded-lg flex items-center justify-center border border-emerald-500/30">
-                            <i data-lucide="check-circle-2" class="w-6 h-6 text-emerald-400"></i>
+                <div class="bg-gradient-to-r from-slate-900/80 to-slate-900/40 border border-white/10 p-4 md:p-6 rounded-2xl flex items-center justify-between">
+                    <div class="flex items-center gap-3 md:gap-4">
+                        <div class="w-10 h-10 md:w-12 md:h-12 bg-emerald-500/10 rounded-lg flex items-center justify-center border border-emerald-500/30 shrink-0">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 md:w-6 md:h-6 text-emerald-400"></i>
                         </div>
                         <div>
-                            <h4 class="text-sm font-bold text-white uppercase font-tech tracking-wider">Daily System Check</h4>
-                            <p class="text-xs text-gray-400">Login and verify credentials.</p>
+                            <h4 class="text-xs md:text-sm font-bold text-white uppercase font-tech tracking-wider">System Check</h4>
+                            <p class="text-[10px] md:text-xs text-gray-400">Login verified.</p>
                         </div>
                     </div>
                     <div class="text-right">
-                        <span class="inline-block px-3 py-1 bg-emerald-500/20 border border-emerald-500/30 rounded text-xs font-bold text-emerald-400 uppercase">
-                            COMPLETED
+                        <span class="inline-block px-2 py-0.5 md:px-3 md:py-1 bg-emerald-500/20 border border-emerald-500/30 rounded text-[9px] md:text-xs font-bold text-emerald-400 uppercase">
+                            OK
                         </span>
-                        <div class="text-[10px] text-gray-500 mt-1 font-mono">+10 XP Awarded</div>
                     </div>
                 </div>
 
@@ -202,8 +187,8 @@
         
         <div class="flex flex-col items-center">
             
-            <div class="text-center max-w-5xl mx-auto mt-10 md:mt-20 mb-24 relative">
-                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-800/80 border border-white/10 backdrop-blur-md mb-8 animate-fade-in-down shadow-xl">
+            <div class="text-center max-w-5xl mx-auto mt-10 md:mt-20 mb-16 md:mb-24 relative px-4">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-800/80 border border-white/10 backdrop-blur-md mb-6 md:mb-8 animate-fade-in-down shadow-xl">
                     <span class="flex h-2 w-2 relative">
                         <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
                         <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
@@ -211,94 +196,46 @@
                     <span class="text-[10px] md:text-xs font-mono font-bold text-gray-300 uppercase tracking-widest">Next Gen Space Learning</span>
                 </div>
 
-                <h1 class="text-7xl md:text-9xl font-bold font-tech text-white mb-8 leading-none tracking-tighter animate-fade-in-up relative z-10 drop-shadow-2xl">
+                <h1 class="text-5xl sm:text-7xl md:text-9xl font-bold font-tech text-white mb-6 md:mb-8 leading-none tracking-tighter animate-fade-in-up relative z-10 drop-shadow-2xl">
                     BEYOND THE <br>
                     <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 drop-shadow-none">STARS</span>
                 </h1>
 
-                <p class="text-gray-400 text-lg md:text-xl font-sans max-w-2xl mx-auto mb-10 leading-relaxed animate-fade-in-up" style="animation-delay: 0.2s;">
+                <p class="text-gray-400 text-base md:text-xl font-sans max-w-2xl mx-auto mb-8 md:mb-10 leading-relaxed animate-fade-in-up" style="animation-delay: 0.2s;">
                     Platform edukasi gamifikasi antariksa. Kerjakan misi, naikkan peringkat, dan jadilah legenda di galaksi pengetahuan.
                 </p>
 
-                <div class="flex flex-col md:flex-row items-center justify-center gap-5 animate-fade-in-up" style="animation-delay: 0.4s;">
-                    <a href="{% url 'register' %}" class="group relative px-10 py-5 bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold rounded-full overflow-hidden transition-all hover:scale-105 hover:shadow-[0_0_40px_rgba(6,182,212,0.5)]">
-                        <span class="relative z-10 flex items-center gap-3 uppercase tracking-widest text-sm font-mono">
-                            Join The Fleet <i data-lucide="rocket" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 md:gap-5 animate-fade-in-up w-full px-4" style="animation-delay: 0.4s;">
+                    <a href="{% url 'register' %}" class="w-full sm:w-auto group relative px-8 py-4 md:px-10 md:py-5 bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold rounded-full overflow-hidden transition-all hover:scale-105 hover:shadow-[0_0_40px_rgba(6,182,212,0.5)]">
+                        <span class="relative z-10 flex items-center justify-center gap-3 uppercase tracking-widest text-xs md:text-sm font-mono">
+                            Join The Fleet <i data-lucide="rocket" class="w-4 h-4 md:w-5 md:h-5 group-hover:translate-x-1 transition-transform"></i>
                         </span>
                         <div class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
                     </a>
                     
-                    <a href="{% url 'login' %}" class="px-10 py-5 bg-slate-900/80 text-gray-300 font-bold rounded-full border border-white/10 hover:bg-white/10 hover:text-white hover:border-white/30 transition-all uppercase tracking-widest text-sm font-mono backdrop-blur-md">
+                    <a href="{% url 'login' %}" class="w-full sm:w-auto px-8 py-4 md:px-10 md:py-5 bg-slate-900/80 text-gray-300 font-bold rounded-full border border-white/10 hover:bg-white/10 hover:text-white hover:border-white/30 transition-all uppercase tracking-widest text-xs md:text-sm font-mono backdrop-blur-md text-center">
                         Access Terminal
                     </a>
                 </div>
             </div>
 
-            <div class="w-full max-w-6xl mb-24 animate-fade-in-up" style="animation-delay: 0.5s;">
+            <div class="w-full max-w-6xl mb-16 md:mb-24 animate-fade-in-up px-4" style="animation-delay: 0.5s;">
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-4 bg-slate-900/50 backdrop-blur-md border border-white/5 rounded-2xl p-6 md:p-8">
-                    <div class="text-center border-r border-white/5">
-                        <div class="text-2xl md:text-3xl font-bold font-tech text-white">1,240+</div>
-                        <div class="text-[10px] font-mono text-gray-500 uppercase tracking-widest mt-1">Active Pilots</div>
+                    <div class="text-center border-r border-white/5 last:border-0">
+                        <div class="text-2xl md:text-3xl font-bold font-tech text-white">1.2K+</div>
+                        <div class="text-[9px] md:text-[10px] font-mono text-gray-500 uppercase tracking-widest mt-1">Pilots</div>
                     </div>
-                    <div class="text-center border-r border-white/5">
+                    <div class="text-center md:border-r border-white/5">
                         <div class="text-2xl md:text-3xl font-bold font-tech text-cyan-400">850</div>
-                        <div class="text-[10px] font-mono text-gray-500 uppercase tracking-widest mt-1">Missions Cleared</div>
+                        <div class="text-[9px] md:text-[10px] font-mono text-gray-500 uppercase tracking-widest mt-1">Missions</div>
                     </div>
-                    <div class="text-center border-r border-white/5">
+                    <div class="text-center border-r border-white/5 md:border-none">
                         <div class="text-2xl md:text-3xl font-bold font-tech text-purple-400">50+</div>
-                        <div class="text-[10px] font-mono text-gray-500 uppercase tracking-widest mt-1">Modules</div>
+                        <div class="text-[9px] md:text-[10px] font-mono text-gray-500 uppercase tracking-widest mt-1">Modules</div>
                     </div>
                     <div class="text-center">
-                        <div class="text-2xl md:text-3xl font-bold font-tech text-amber-400">4.9/5</div>
-                        <div class="text-[10px] font-mono text-gray-500 uppercase tracking-widest mt-1">Rating</div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="w-full max-w-6xl mb-24">
-                <div class="text-center mb-12">
-                    <h2 class="text-3xl font-bold font-tech text-white mb-2">WHY CHOOSE <span class="text-cyan-400">MOZZA</span>?</h2>
-                    <p class="text-gray-500 text-sm">Advanced features for modern learning.</p>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <div class="group bg-slate-900/40 p-8 rounded-3xl border border-white/5 hover:border-cyan-500/30 hover:bg-slate-900/80 transition-all duration-300">
-                        <div class="w-14 h-14 bg-cyan-500/10 rounded-2xl flex items-center justify-center mb-6 border border-cyan-500/20 group-hover:scale-110 transition-transform">
-                            <i data-lucide="zap" class="w-7 h-7 text-cyan-400"></i>
-                        </div>
-                        <h3 class="text-xl font-bold font-tech text-white mb-3">Gamified Learning</h3>
-                        <p class="text-sm text-gray-400 leading-relaxed">Belajar tidak lagi membosankan. Dapatkan XP, kumpulkan Koin, dan gunakan Power-Ups seperti di video game.</p>
-                    </div>
-
-                    <div class="group bg-slate-900/40 p-8 rounded-3xl border border-white/5 hover:border-purple-500/30 hover:bg-slate-900/80 transition-all duration-300">
-                        <div class="w-14 h-14 bg-purple-500/10 rounded-2xl flex items-center justify-center mb-6 border border-purple-500/20 group-hover:scale-110 transition-transform">
-                            <i data-lucide="bar-chart-2" class="w-7 h-7 text-purple-400"></i>
-                        </div>
-                        <h3 class="text-xl font-bold font-tech text-white mb-3">Deep Analytics</h3>
-                        <p class="text-sm text-gray-400 leading-relaxed">Pantau perkembanganmu dengan detail. Lihat statistik misi, akurasi jawaban, dan history pembelajaran.</p>
-                    </div>
-
-                    <div class="group bg-slate-900/40 p-8 rounded-3xl border border-white/5 hover:border-amber-500/30 hover:bg-slate-900/80 transition-all duration-300">
-                        <div class="w-14 h-14 bg-amber-500/10 rounded-2xl flex items-center justify-center mb-6 border border-amber-500/20 group-hover:scale-110 transition-transform">
-                            <i data-lucide="trophy" class="w-7 h-7 text-amber-400"></i>
-                        </div>
-                        <h3 class="text-xl font-bold font-tech text-white mb-3">Global Ranking</h3>
-                        <p class="text-sm text-gray-400 leading-relaxed">Bersaing dengan pilot lain dari seluruh dunia. Raih posisi puncak di Leaderboard dan dapatkan hadiah eksklusif.</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="w-full max-w-5xl mb-12 animate-fade-in-up">
-                <div class="relative rounded-3xl overflow-hidden border border-white/10">
-                    <div class="absolute inset-0 bg-gradient-to-r from-cyan-900/80 to-blue-900/80"></div>
-                    <div class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-30"></div>
-                    
-                    <div class="relative z-10 p-10 md:p-16 text-center">
-                        <h2 class="text-3xl md:text-5xl font-bold font-tech text-white mb-6">READY TO LAUNCH?</h2>
-                        <p class="text-cyan-100 max-w-xl mx-auto mb-8 text-lg">Bergabung sekarang dan dapatkan Starter Pack: 500 Koin + Badge Kadet.</p>
-                        <a href="{% url 'register' %}" class="inline-flex items-center gap-2 px-8 py-4 bg-white text-blue-900 font-bold rounded-full hover:bg-cyan-50 transition-colors uppercase tracking-widest text-sm shadow-[0_0_30px_rgba(255,255,255,0.3)]">
-                            Create Account <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                        </a>
+                        <div class="text-2xl md:text-3xl font-bold font-tech text-amber-400">4.9</div>
+                        <div class="text-[9px] md:text-[10px] font-mono text-gray-500 uppercase tracking-widest mt-1">Rating</div>
                     </div>
                 </div>
             </div>

@@ -9,6 +9,9 @@ from django.utils import timezone
 from datetime import timedelta
 from django.db.models import Sum
 
+from django.http import JsonResponse
+import json
+
 # Import Model & Forms (BARU)
 from .models import Materi, Kuis, Soal, Profile, Inventory, RiwayatKuis, DetailJawaban
 from .forms import UserUpdateForm, ProfileUpdateForm, KuisForm, SoalForm, MateriForm
@@ -16,14 +19,15 @@ from .forms import UserUpdateForm, ProfileUpdateForm, KuisForm, SoalForm, Materi
 # --- KONFIGURASI HANGAR (DATABASE ITEM) ---
 # Definisi item, harga, dan visual di sini agar mudah dikelola
 SHOP_CATALOG = {
+    # --- POWER UPS ---
     'shield': {
         'name': 'Energy Shield',
         'type': 'PowerUp',
         'price': 50,
-        'description': 'Melindungi dari 1 jawaban salah dalam misi. Sekali pakai.',
+        'description': 'Melindungi dari 1 jawaban salah. Sekali pakai.',
         'icon': 'shield',
-        'rarity': 'Rare',
-        'style': 'pink' # Referensi warna untuk template
+        'rarity': 'Common',
+        'style': 'blue'
     },
     'time_freeze': {
         'name': 'Cryo Stasis',
@@ -31,9 +35,38 @@ SHOP_CATALOG = {
         'price': 100,
         'description': 'Membekukan waktu misi selama 30 detik. Pasif.',
         'icon': 'snowflake',
+        'rarity': 'Rare',
+        'style': 'cyan'
+    },
+    'neural_hack': {
+        'name': 'Neural Hack',
+        'type': 'PowerUp',
+        'price': 75,
+        'description': 'Menghilangkan 2 jawaban salah (50:50).',
+        'icon': 'scissors', 
+        'rarity': 'Rare',
+        'style': 'purple'
+    },
+    'warp_drive': {
+        'name': 'Warp Drive',
+        'type': 'PowerUp',
+        'price': 150,
+        'description': 'Skip 1 soal sulit. Dianggap benar otomatis.',
+        'icon': 'fast-forward',
         'rarity': 'Epic',
         'style': 'cyan'
     },
+    'oracle_ai': {
+        'name': 'Oracle AI',
+        'type': 'PowerUp',
+        'price': 300,
+        'description': 'AI menunjukkan kunci jawaban yang benar.',
+        'icon': 'eye',
+        'rarity': 'Legendary',
+        'style': 'gold'
+    },
+
+    # --- COSMETICS (FRAMES) ---
     'frame_gold': {
         'name': 'Golden Horizon',
         'type': 'Cosmetic',
@@ -267,6 +300,7 @@ def mission_detail(request, slug):
     soal_list = kuis.soal_soal.all()
     profile = request.user.profile
 
+    # --- LOGIKA POST (SAAT USER SUBMIT JAWABAN) ---
     if request.method == 'POST':
         correct_count = 0
         wrong_answers = 0
@@ -277,6 +311,11 @@ def mission_detail(request, slug):
         for soal in soal_list:
             jawaban_user = request.POST.get(f'soal_{soal.id}')
             is_correct = (jawaban_user == soal.kunci_jawaban)
+            
+            # Cek apakah soal ini di-skip pakai Warp Drive (Logic Frontend mengirim value khusus)
+            if jawaban_user == 'WARP_SKIP': 
+                is_correct = True # Dianggap benar
+            
             if is_correct:
                 correct_count += 1
             else:
@@ -287,13 +326,13 @@ def mission_detail(request, slug):
                 jawaban_user=jawaban_user if jawaban_user else '-', is_correct=is_correct
             )
 
-        # Logic Shield
+        # Logic Shield (Otomatis Aktif jika salah)
         shield = Inventory.objects.filter(user=request.user, item_name='shield', quantity__gt=0).first()
         if wrong_answers > 0 and shield:
             messages.info(request, "🛡️ SHIELD ACTIVATED! Damage mitigated.")
             shield.quantity -= 1
             shield.save()
-            correct_count += 1 
+            correct_count += 1 # Tambah 1 poin benar karena diselamatkan shield
 
         score = int((correct_count / total_soal) * 100) if total_soal > 0 else 0
         riwayat.score = score
@@ -326,7 +365,21 @@ def mission_detail(request, slug):
         }
         return render(request, 'mission_result.html', context)
 
-    return render(request, 'mission_play.html', {'kuis': kuis, 'soal_list': soal_list})
+    # --- LOGIKA GET (SAAT USER BUKA HALAMAN MISI) ---
+    # Cek Power Up apa saja yang dimiliki user
+    user_inventory = Inventory.objects.filter(user=request.user, quantity__gt=0)
+    
+    context = {
+        'kuis': kuis, 
+        'soal_list': soal_list,
+        # Kirim status kepemilikan item ke HTML
+        'has_shield': user_inventory.filter(item_name='shield').exists(),
+        'has_time_freeze': user_inventory.filter(item_name='time_freeze').exists(),
+        'has_neural': user_inventory.filter(item_name='neural_hack').exists(),
+        'has_warp': user_inventory.filter(item_name='warp_drive').exists(),
+        'has_oracle': user_inventory.filter(item_name='oracle_ai').exists(),
+    }
+    return render(request, 'mission_play.html', context)
 
 @login_required(login_url='login')
 def mission_review(request, riwayat_id):
@@ -336,6 +389,38 @@ def mission_review(request, riwayat_id):
         'riwayat': riwayat,
         'detail_jawaban': detail_jawaban
     })
+
+# --- API UNTUK POWER UP (AJAX CALL) ---
+@login_required
+def use_powerup(request):
+    """
+    Fungsi ini dipanggil oleh Javascript saat user klik tombol Power Up.
+    Tugasnya: Cek stok -> Kurangi stok -> Beri respon sukses.
+    """
+    if request.method == 'POST':
+        try:
+            data = json.loads(request.body)
+            item_name = data.get('item_name')
+            
+            # Cari item di inventory user
+            item = Inventory.objects.filter(user=request.user, item_name=item_name, quantity__gt=0).first()
+            
+            if item:
+                # Kurangi stok
+                item.quantity -= 1
+                item.save()
+                return JsonResponse({
+                    'status': 'success', 
+                    'message': f'{item_name} activated!', 
+                    'remaining': item.quantity
+                })
+            else:
+                return JsonResponse({'status': 'error', 'message': 'Item out of stock!'}, status=400)
+                
+        except Exception as e:
+            return JsonResponse({'status': 'error', 'message': str(e)}, status=500)
+            
+    return JsonResponse({'status': 'error', 'message': 'Invalid request'}, status=400)
 
 # --- 8. FITUR TAMBAHAN ---
 @login_required(login_url='login')

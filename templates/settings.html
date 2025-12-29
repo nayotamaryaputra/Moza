@@ -2,80 +2,86 @@
 {% load static %}
 
 {% block content %}
-<div class="min-h-screen container mx-auto px-4 py-12 relative z-10 flex flex-col items-center justify-center">
+<div class="min-h-screen container mx-auto px-4 py-8 md:py-12 relative z-10 flex flex-col items-center justify-center">
 
-    <div class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-10 pointer-events-none"></div>
-    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[600px] bg-indigo-500/10 rounded-full blur-[150px] pointer-events-none -z-10"></div>
+    <div class="fixed top-0 left-0 w-full h-full pointer-events-none z-0">
+        <div class="absolute top-[-10%] right-[-10%] w-[500px] h-[500px] bg-cyan-600/10 rounded-full blur-[120px] animate-pulse-slow"></div>
+        <div class="absolute bottom-[-10%] left-[-10%] w-[600px] h-[600px] bg-indigo-600/10 rounded-full blur-[120px]" style="animation-delay: 2s;"></div>
+        <div class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-10"></div>
+    </div>
 
-    <div class="w-full max-w-5xl animate-fade-in-up">
+    <div class="w-full max-w-5xl animate-fade-in-up relative z-20">
         
-        <div class="flex items-center justify-between mb-6 px-2">
-            <a href="{% url 'profile' %}" class="flex items-center gap-3 text-slate-400 hover:text-white transition-colors group">
-                <div class="w-8 h-8 rounded-full border border-slate-700 flex items-center justify-center group-hover:border-white/50 group-hover:bg-white/5">
-                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        <div class="flex items-center justify-between mb-6 md:mb-8 px-2">
+            <a href="{% url 'profile' %}" class="group flex items-center gap-3 text-slate-400 hover:text-white transition-colors">
+                <div class="w-8 h-8 md:w-10 md:h-10 rounded-xl bg-slate-900 border border-white/10 flex items-center justify-center group-hover:border-cyan-500/50 group-hover:bg-cyan-500/10 transition-all shadow-lg">
+                    <i data-lucide="arrow-left" class="w-4 h-4 md:w-5 md:h-5 group-hover:-translate-x-0.5 transition-transform"></i>
                 </div>
-                <span class="text-xs font-bold font-mono uppercase tracking-widest">Back to Profile</span>
+                <div>
+                    <span class="block text-[9px] md:text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-0.5">Return to</span>
+                    <span class="text-xs md:text-sm font-bold font-mono uppercase tracking-wider group-hover:text-cyan-400 transition-colors">Profile Command</span>
+                </div>
             </a>
-            <div class="flex items-center gap-2 px-3 py-1 bg-slate-900/50 rounded-full border border-white/5">
+            
+            <div class="hidden md:flex items-center gap-2 px-3 py-1.5 bg-slate-900/80 border border-white/10 rounded-lg backdrop-blur-md">
                 <span class="w-1.5 h-1.5 bg-cyan-500 rounded-full animate-pulse"></span>
-                <span class="text-[10px] text-cyan-500 font-mono uppercase">System Config</span>
+                <span class="text-[10px] text-cyan-400 font-bold uppercase tracking-widest">Edit Mode Active</span>
             </div>
         </div>
 
-        <div class="bg-slate-900/80 backdrop-blur-xl border border-white/10 rounded-3xl overflow-hidden shadow-2xl flex flex-col lg:flex-row relative group/panel">
+        <div class="bg-slate-900/80 backdrop-blur-xl border border-white/10 rounded-3xl overflow-hidden shadow-2xl flex flex-col lg:flex-row relative group/card">
             
-            <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-cyan-500/50 to-transparent opacity-0 group-hover/panel:opacity-100 transition-opacity duration-700"></div>
+            <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-cyan-500/50 to-transparent opacity-50"></div>
 
-            <div class="w-full lg:w-[35%] bg-slate-950/50 p-8 flex flex-col items-center text-center border-b lg:border-b-0 lg:border-r border-white/5 relative overflow-hidden">
+            <div class="w-full lg:w-[35%] bg-slate-950/60 p-6 md:p-10 flex flex-col items-center text-center border-b lg:border-b-0 lg:border-r border-white/5 relative overflow-hidden">
                 
-                <div class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:20px_20px] opacity-50 pointer-events-none"></div>
+                <div class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:20px_20px] pointer-events-none"></div>
 
-                <div class="relative w-32 h-32 mb-6 mt-4 group cursor-pointer">
-                    <div class="absolute -inset-4 bg-cyan-500/20 rounded-full blur-xl animate-pulse-slow group-hover:bg-cyan-500/30 transition-all"></div>
-                    <div class="absolute -inset-1 border border-dashed border-cyan-500/30 rounded-full animate-[spin_10s_linear_infinite]"></div>
+                <div class="relative w-24 h-24 md:w-36 md:h-36 mb-4 md:mb-6 mt-2 group/avatar">
+                    <div class="absolute -inset-3 border border-dashed border-cyan-500/20 rounded-full animate-[spin_10s_linear_infinite]"></div>
+                    <div class="absolute -inset-3 border border-transparent border-t-cyan-500/40 rounded-full animate-[spin_3s_linear_infinite]"></div>
                     
                     <img src="https://api.dicebear.com/7.x/avataaars/svg?seed={{ user.username }}" 
-                         class="w-full h-full rounded-full bg-slate-900 object-cover border-4 border-slate-800 relative z-10 shadow-xl group-hover:scale-105 transition-transform duration-300">
+                         class="w-full h-full rounded-full bg-slate-900 object-cover border-4 border-slate-800 relative z-10 shadow-2xl group-hover/avatar:scale-105 transition-transform duration-500">
                     
-                    <div class="absolute bottom-0 right-0 w-8 h-8 bg-slate-900 rounded-full flex items-center justify-center border border-white/10 z-20 shadow-lg group-hover:border-cyan-500/50 transition-colors">
-                        <i data-lucide="camera" class="w-4 h-4 text-cyan-400"></i>
+                    <div class="absolute bottom-0 right-0 w-8 h-8 bg-slate-900 rounded-full flex items-center justify-center border border-white/10 z-20 shadow-lg text-cyan-400">
+                        <i data-lucide="scan-face" class="w-4 h-4"></i>
                     </div>
                 </div>
 
-                <h2 class="text-2xl font-bold font-tech text-white mb-1">{{ user.username }}</h2>
-                <div class="flex items-center gap-2 mb-6">
-                    <span class="px-2 py-0.5 rounded bg-slate-800 border border-white/5 text-[10px] font-bold text-slate-400 uppercase tracking-wider">{{ user.profile.tier }}</span>
+                <h2 class="text-xl md:text-2xl font-black font-tech text-white mb-1 tracking-wide">{{ user.username }}</h2>
+                <div class="mb-6 md:mb-8">
+                    <span class="px-3 py-1 rounded bg-slate-800/80 border border-white/10 text-[10px] font-bold text-cyan-400 uppercase tracking-widest shadow-lg">
+                        {{ user.profile.tier }} CLASS
+                    </span>
                 </div>
 
-                <div class="w-full grid grid-cols-2 gap-3 mt-auto mb-4">
-                    <div class="bg-slate-900 p-3 rounded-xl border border-white/5 hover:border-white/10 transition-colors">
-                        <div class="text-[9px] text-slate-500 font-bold uppercase mb-1">Total XP</div>
-                        <div class="text-lg font-mono font-bold text-white">{{ user.profile.total_xp }}</div>
+                <div class="w-full grid grid-cols-2 gap-3 mt-auto">
+                    <div class="bg-slate-900/50 p-3 rounded-xl border border-white/5 text-center group/stat hover:border-amber-500/30 transition-colors">
+                        <div class="text-[9px] text-slate-500 font-bold uppercase tracking-wider mb-1">XP Level</div>
+                        <div class="text-base md:text-lg font-mono font-bold text-amber-400 group-hover/stat:text-amber-300">{{ user.profile.level }}</div>
                     </div>
-                    <div class="bg-slate-900 p-3 rounded-xl border border-white/5 hover:border-white/10 transition-colors">
-                        <div class="text-[9px] text-slate-500 font-bold uppercase mb-1">Level</div>
-                        <div class="text-lg font-mono font-bold text-cyan-400">{{ user.profile.level }}</div>
+                    <div class="bg-slate-900/50 p-3 rounded-xl border border-white/5 text-center group/stat hover:border-cyan-500/30 transition-colors">
+                        <div class="text-[9px] text-slate-500 font-bold uppercase tracking-wider mb-1">Total XP</div>
+                        <div class="text-base md:text-lg font-mono font-bold text-white group-hover/stat:text-cyan-300">{{ user.profile.total_xp }}</div>
                     </div>
-                </div>
-                
-                <div class="text-[9px] text-slate-600 font-mono max-w-[200px] border-t border-white/5 pt-4 mt-2">
-                    ID: {{ user.id|stringformat:"06d" }}-MZ-SECURE
                 </div>
             </div>
 
-            <div class="w-full lg:w-[65%] p-8 lg:p-10 relative">
+            <div class="w-full lg:w-[65%] p-6 md:p-10 relative bg-slate-900/40">
                 
-                <h3 class="text-xs font-bold text-white uppercase tracking-widest mb-8 flex items-center gap-3 opacity-80">
-                    <span class="w-1 h-4 bg-cyan-500 rounded-full"></span>
-                    Update Information
+                <h3 class="text-xs font-bold text-white uppercase tracking-widest mb-8 flex items-center gap-3 opacity-80 border-b border-white/5 pb-4">
+                    <i data-lucide="sliders" class="w-4 h-4 text-cyan-500"></i>
+                    Calibration Settings
                 </h3>
 
-                <form method="POST" class="settings-form space-y-8">
+                <form method="POST" class="settings-form space-y-6">
                     {% csrf_token %}
 
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
+                        
                         <div class="group relative">
-                            <label class="block text-[9px] font-bold text-slate-500 uppercase tracking-widest mb-2 group-focus-within:text-cyan-500 transition-colors ml-1">First Name</label>
+                            <label class="block text-[9px] font-bold text-slate-500 uppercase tracking-widest mb-2 ml-1">First Name</label>
                             <div class="relative">
                                 <div class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-cyan-400 transition-colors z-20 pointer-events-none">
                                     <i data-lucide="user" class="w-4 h-4"></i>
@@ -85,7 +91,7 @@
                         </div>
 
                         <div class="group relative">
-                            <label class="block text-[9px] font-bold text-slate-500 uppercase tracking-widest mb-2 group-focus-within:text-cyan-500 transition-colors ml-1">Last Name</label>
+                            <label class="block text-[9px] font-bold text-slate-500 uppercase tracking-widest mb-2 ml-1">Last Name</label>
                             <div class="relative">
                                 <div class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-cyan-400 transition-colors z-20 pointer-events-none">
                                     <i data-lucide="user" class="w-4 h-4"></i>
@@ -95,7 +101,7 @@
                         </div>
 
                         <div class="md:col-span-2 group relative">
-                            <label class="block text-[9px] font-bold text-slate-500 uppercase tracking-widest mb-2 group-focus-within:text-cyan-500 transition-colors ml-1">Email Address</label>
+                            <label class="block text-[9px] font-bold text-slate-500 uppercase tracking-widest mb-2 ml-1">Secure Frequency (Email)</label>
                             <div class="relative">
                                 <div class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-cyan-400 transition-colors z-20 pointer-events-none">
                                     <i data-lucide="mail" class="w-4 h-4"></i>
@@ -105,23 +111,23 @@
                         </div>
                     </div>
 
-                    <div class="group relative pt-6 border-t border-white/5">
-                        <label class="block text-[9px] font-bold text-slate-500 uppercase tracking-widest mb-2 group-focus-within:text-cyan-500 transition-colors ml-1">Personal Bio</label>
+                    <div class="group relative pt-4">
+                        <label class="block text-[9px] font-bold text-slate-500 uppercase tracking-widest mb-2 ml-1">Pilot Bio / Manifest</label>
                         <div class="relative">
                             {{ p_form.bio }}
-                            <div class="absolute top-3 right-3 p-1.5 bg-slate-800/50 rounded text-slate-600 group-focus-within:text-cyan-500 transition-colors pointer-events-none">
+                            <div class="absolute top-4 right-4 p-1.5 bg-slate-800/50 rounded text-slate-600 group-focus-within:text-cyan-500 transition-colors pointer-events-none border border-white/5">
                                 <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
                             </div>
                         </div>
                     </div>
 
-                    <div class="flex items-center justify-end gap-4 pt-4 mt-6">
-                        <a href="{% url 'profile' %}" class="px-6 py-3 rounded-xl text-xs font-bold text-slate-500 hover:text-white hover:bg-white/5 transition-all uppercase tracking-widest">
-                            Cancel
+                    <div class="flex flex-col-reverse md:flex-row items-center justify-end gap-3 md:gap-4 pt-6 border-t border-white/5 mt-2">
+                        <a href="{% url 'profile' %}" class="w-full md:w-auto px-6 py-3 rounded-xl text-xs font-bold text-slate-500 hover:text-white hover:bg-white/5 border border-transparent hover:border-white/10 transition-all uppercase tracking-widest text-center">
+                            Abort Changes
                         </a>
-                        <button type="submit" class="relative overflow-hidden px-8 py-3 bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold rounded-xl uppercase tracking-widest shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/40 transition-all group active:scale-95">
-                            <span class="relative z-10 flex items-center gap-2">
-                                Save Changes <i data-lucide="save" class="w-3.5 h-3.5 group-hover:scale-110 transition-transform"></i>
+                        <button type="submit" class="w-full md:w-auto group relative overflow-hidden px-8 py-3 bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold rounded-xl uppercase tracking-widest shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/40 transition-all active:scale-95">
+                            <span class="relative z-10 flex items-center justify-center gap-2">
+                                Save Configuration <i data-lucide="save" class="w-3.5 h-3.5 group-hover:scale-110 transition-transform"></i>
                             </span>
                             <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-500 ease-in-out"></div>
                         </button>
@@ -131,48 +137,55 @@
             </div>
 
         </div>
+        
+        <div class="h-24 md:hidden"></div>
     </div>
 </div>
 
 <style>
-    /* === CSS HARD OVERRIDE === */
-    /* Kita gunakan selector yang sangat spesifik untuk memaksa style baru */
+    /* === CSS HARD OVERRIDE (Untuk Input Django) === */
+    /* Kita styling input bawaan Django agar sesuai tema */
     
-    /* 1. Reset Style Bawaan Django Forms */
     .settings-form input[type="text"],
     .settings-form input[type="email"],
     .settings-form textarea {
-        background-color: rgba(2, 6, 23, 0.4) !important; /* bg-slate-950/40 */
+        background-color: rgba(15, 23, 42, 0.6) !important; /* bg-slate-900/60 */
         border: 1px solid rgba(255, 255, 255, 0.1) !important;
         border-radius: 0.75rem !important; /* rounded-xl */
         width: 100% !important;
         color: white !important;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+        font-size: 0.875rem !important; /* text-sm */
         transition: all 0.3s ease !important;
         outline: none !important;
         box-shadow: none !important;
     }
 
-    /* 2. PADDING FIX (Agar tulisan tidak menabrak icon) */
+    /* Padding khusus agar teks tidak menabrak icon di kiri */
     .settings-form input[type="text"],
     .settings-form input[type="email"] {
-        padding-top: 0.75rem !important;
-        padding-bottom: 0.75rem !important;
-        padding-right: 1rem !important;
-        padding-left: 3.5rem !important; /* 56px (Space aman untuk icon) */
+        padding: 0.875rem 1rem 0.875rem 3.5rem !important; /* PL 56px */
     }
 
-    /* 3. Textarea Padding (Bio tidak ada icon di kiri) */
+    /* Padding khusus textarea */
     .settings-form textarea {
         padding: 1rem !important;
-        min-height: 100px !important;
+        min-height: 120px !important;
+        line-height: 1.6 !important;
     }
 
-    /* 4. Focus States */
+    /* State Fokus */
     .settings-form input:focus,
     .settings-form textarea:focus {
         border-color: #06b6d4 !important; /* Cyan-500 */
-        background-color: rgba(2, 6, 23, 0.6) !important;
-        box-shadow: 0 0 0 1px rgba(6, 182, 212, 0.3) !important; /* Glow halus */
+        background-color: rgba(15, 23, 42, 0.9) !important;
+        box-shadow: 0 0 0 1px rgba(6, 182, 212, 0.3), 0 0 15px rgba(6, 182, 212, 0.1) !important;
+    }
+    
+    /* Placeholder Color */
+    .settings-form input::placeholder,
+    .settings-form textarea::placeholder {
+        color: #475569 !important; /* Slate-600 */
     }
 </style>
 

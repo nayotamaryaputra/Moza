@@ -19,6 +19,7 @@ urlpatterns = [
     path('library/', views.library, name='library'),
     path('library/<slug:slug>/', views.library_detail, name='library_detail'),
     path('missions/', views.mission_list, name='mission_list'),
+    path('missions/<slug:slug>/', views.mission_detail, name='mission_detail'),
     path('missions/<slug:slug>/start/', views.mission_detail, name='mission_start'),
     path('missions/review/<int:riwayat_id>/', views.mission_review, name='mission_review'),
     
@@ -26,6 +27,8 @@ urlpatterns = [
     path('hangar/', views.hangar, name='hangar'),
     path('hangar/buy/<str:item_name>/', views.buy_item, name='buy_item'),
     path('hangar/equip/<str:item_name>/', views.equip_item, name='equip_item'), # <--- BARU (JANGAN LEWAT)
+    # --- JALUR KABEL BARU UNTUK POWER UP (WAJIB ADA) ---
+    path('use_powerup/', views.use_powerup, name='use_powerup'),
     
     path('games/', views.games, name='games'),
     path('leaderboard/', views.leaderboard, name='leaderboard'),
